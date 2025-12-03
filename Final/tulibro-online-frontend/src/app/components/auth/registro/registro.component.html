@@ -1,0 +1,95 @@
+<div class="text-center form-register-container">
+  <form class="form-register" (ngSubmit)="onRegistro()">
+    <img class="mb-4" src="assets/img/logo-test.png" alt="Logo">
+    <h1 class="h3 mb-3 font-weight-normal">TuLibroOnline</h1>
+    <h2 class="h5 mb-3 font-weight-normal">Crear una Cuenta</h2>
+
+    <!-- Mensaje de error -->
+    <div *ngIf="showError" class="alert alert-danger">
+      <i class="bi bi-exclamation-triangle-fill"></i> El correo electrónico ya está en uso.
+    </div>
+
+    <!-- Campo Nombre -->
+    <div class="form-group">
+      <input 
+        type="text" 
+        id="nombre" 
+        class="form-control mb-2" 
+        [(ngModel)]="usuario.nombre"
+        name="nombre"
+        placeholder="Nombre" 
+        required>
+    </div>
+
+    <!-- Campo Apellido -->
+    <div class="form-group">
+      <input 
+        type="text" 
+        id="apellido" 
+        class="form-control mb-2" 
+        [(ngModel)]="usuario.apellido"
+        name="apellido"
+        placeholder="Apellido" 
+        required>
+    </div>
+
+    <!-- Campo Email -->
+    <div class="form-group">
+      <input 
+        type="email" 
+        id="email" 
+        class="form-control mb-2" 
+        [(ngModel)]="usuario.email"
+        name="email"
+        placeholder="Email" 
+        required>
+    </div>
+
+    <!-- Campo Teléfono -->
+    <div class="form-group">
+      <input 
+        type="tel" 
+        id="telefono" 
+        class="form-control mb-2" 
+        [(ngModel)]="usuario.telefono"
+        name="telefono"
+        placeholder="Teléfono (opcional)">
+    </div>
+
+    <!-- Campo Dirección -->
+    <div class="form-group">
+      <input 
+        type="text" 
+        id="direccion" 
+        class="form-control mb-2" 
+        [(ngModel)]="usuario.direccion"
+        name="direccion"
+        placeholder="Dirección (opcional)">
+    </div>
+
+    <!-- Campo Contraseña -->
+    <div class="form-group">
+      <input 
+        type="password" 
+        id="password" 
+        class="form-control mb-3" 
+        [(ngModel)]="usuario.password"
+        name="password"
+        placeholder="Contraseña" 
+        required>
+    </div>
+
+    <!-- Botón Crear Cuenta -->
+    <button type="submit" class="btn btn-lg btn-success btn-block">
+      Crear Cuenta
+    </button>
+
+    <!-- Link a Login -->
+    <p class="mt-4 mb-3">
+      ¿Ya tienes cuenta? <a routerLink="/login">Iniciar Sesión</a>
+    </p>
+
+    <!-- Footer -->
+    <p class="mt-5 mb-3 text-muted">&copy; TuLibroOnline 2025</p>
+  </form>
+</div>

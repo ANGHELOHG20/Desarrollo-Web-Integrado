@@ -1,0 +1,80 @@
+<!-- Header Admin -->
+<app-header-admin></app-header-admin>
+
+<!-- Sidebar -->
+<app-sidebar></app-sidebar>
+
+<!-- Contenido Principal -->
+<div class="content ms-md-5 p-4">
+  <h3 class="mb-3">Pedidos de Clientes</h3>
+  
+  <!-- Mensajes de alerta -->
+  <div *ngIf="successMessage" class="alert alert-success" role="alert">
+    {{ successMessage }}
+  </div>
+  
+  <div *ngIf="errorMessage" class="alert alert-danger" role="alert">
+    {{ errorMessage }}
+  </div>
+  
+  <!-- Tabla de Pedidos -->
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>ID Pedido</th>
+          <th>Cliente</th>
+          <th>Fecha</th>
+          <th>Estado</th>
+          <th>Total</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let pedido of pedidos">
+          <td>{{ pedido.id }}</td>
+          <td>{{ pedido.usuario.nombre }} {{ pedido.usuario.apellido }}</td>
+          <td>{{ pedido.fechaPedido | date:'dd-MM-yyyy HH:mm' }}</td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'bg-success': pedido.estadoPedido === 'ENTREGADO',
+              'bg-info text-dark': pedido.estadoPedido === 'ENVIADO',
+              'bg-danger': pedido.estadoPedido === 'CANCELADO',
+              'bg-warning text-dark': pedido.estadoPedido !== 'ENTREGADO' && pedido.estadoPedido !== 'ENVIADO' && pedido.estadoPedido !== 'CANCELADO'
+            }">
+              {{ pedido.estadoPedido }}
+            </span>
+          </td>
+          <td>S/ {{ pedido.total | number:'1.2-2' }}</td>
+          <td>
+            <div class="d-flex gap-2">
+              <!-- Botón Avanzar -->
+              <button 
+                *ngIf="pedido.estadoPedido !== 'ENTREGADO' && pedido.estadoPedido !== 'CANCELADO'"
+                type="button" 
+                class="btn btn-sm btn-success"
+                (click)="avanzarPedido(pedido.id)">
+                <i class="bi bi-arrow-right-circle-fill"></i> Avanzar
+              </button>
+              
+              <!-- Botón Cancelar -->
+              <button 
+                *ngIf="pedido.estadoPedido !== 'ENTREGADO' && pedido.estadoPedido !== 'CANCELADO'"
+                type="button" 
+                class="btn btn-sm btn-danger"
+                (click)="cancelarPedido(pedido.id)">
+                <i class="bi bi-x-circle-fill"></i> Cancelar
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    
+    <!-- Mensaje cuando no hay pedidos -->
+    <div *ngIf="pedidos.length === 0" class="alert alert-info text-center">
+      <i class="bi bi-info-circle me-2"></i>
+      No hay pedidos registrados. Conecta el backend para cargar los pedidos.
+    </div>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">
+      <img src="assets/img/logo-test.png" alt="Logo" width="40" class="me-2"> TuLibroOnline
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        
+        <!-- Inicio -->
+        <li class="nav-item me-3">
+          <a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            <i class="bi bi-house-door-fill me-1"></i> Inicio
+          </a>
+        </li>
+        
+        <!-- Catálogo -->
+        <li class="nav-item me-3">
+          <a class="nav-link" routerLink="/catalogo" routerLinkActive="active">
+            <i class="bi bi-tags me-1"></i> Catálogo
+          </a>
+        </li>
+        
+        <!-- Carrito -->
+        <li class="nav-item me-3">
+          <a class="nav-link" routerLink="/carrito" routerLinkActive="active">
+            <div class="cart-container">
+              <i class="bi bi-cart-fill"></i>
+              <span *ngIf="cartItemCount > 0" class="cart-badge">{{ cartItemCount }}</span>
+            </div>
+            <span class="ms-1">Carrito</span>
+          </a>
+        </li>
+        
+        <!-- Usuario no autenticado -->
+        <li class="nav-item" *ngIf="!isAuthenticated">
+          <a routerLink="/login" class="d-flex align-items-center text-light" style="text-decoration: none;">
+            <i class="bi bi-person" style="font-size: 2.2rem;"></i>
+          </a>
+        </li>
+        
+        <!-- Usuario autenticado -->
+        <li class="nav-item dropdown" *ngIf="isAuthenticated">
+          <a href="#" class="d-flex align-items-center text-light dropdown-toggle" 
+             data-bs-toggle="dropdown" style="text-decoration: none;">
+            <div class="text-start me-2">
+              <strong class="d-block" style="line-height: 1;">{{ userName }}</strong>
+            </div>
+            <i class="bi bi-person-gear" style="font-size: 2.2rem; color: #a3ffb4;"></i>
+          </a>
+          
+          <div class="dropdown-menu dropdown-menu-end shadow-sm">
+            <!-- Panel Admin (solo para administradores) -->
+            <a class="dropdown-item d-flex align-items-center" 
+               routerLink="/dashboard" 
+               *ngIf="isAdmin">
+              <i class="bi bi-speedometer2 me-2"></i> Panel Admin
+            </a>
+            
+            <!-- Mi Perfil -->
+            <a class="dropdown-item d-flex align-items-center" routerLink="/perfil">
+              <i class="bi bi-person me-2"></i> Mi Perfil
+            </a>
+            
+            <!-- Configuración -->
+            <a class="dropdown-item d-flex align-items-center" href="#">
+              <i class="bi bi-gear me-2"></i> Configuración
+            </a>
+            
+            <div class="dropdown-divider"></div>
+            
+            <!-- Cerrar Sesión -->
+            <button type="button" 
+                    class="dropdown-item d-flex align-items-center text-danger"
+                    (click)="onLogout()">
+              <i class="bi bi-power me-2"></i> Cerrar Sesión
+            </button>
+          </div>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>

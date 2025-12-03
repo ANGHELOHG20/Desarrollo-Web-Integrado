@@ -1,0 +1,123 @@
+/* Menú desplegable con fondo verde */
+.dropdown-menu {
+  background-color: #28a745;
+  border: none;
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font-size: 15px;
+  color: #fff;
+}
+
+.dropdown-item i {
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.dropdown-item:hover {
+  background-color: #218838;
+  color: #fff;
+}
+
+.dropdown-divider {
+  margin: 0;
+  background-color: rgba(255, 255, 255, 0.3);
+}
+
+.dropdown-item.text-danger {
+  background-color: #fff;
+  color: #dc3545 !important;
+  font-weight: 600;
+}
+
+.dropdown-item.text-danger i {
+  color: #dc3545;
+}
+
+.dropdown-item.text-danger:hover {
+  background-color: #f8d7da;
+  color: #dc3545 !important;
+}
+
+/* Contenedor del carrito */
+.cart-container {
+  position: relative;
+  display: inline-block;
+}
+
+/* Badge del contador del carrito */
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background-color: #007bff;
+  color: white;
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+}
+
+/* Estilo del navbar */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.navbar-brand img {
+  margin-right: 8px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  transition: opacity 0.2s;
+  cursor: pointer;
+}
+
+.nav-link:hover {
+  opacity: 0.8;
+}
+
+.nav-link.active {
+  font-weight: bold;
+}
+
+/* Botón dropdown */
+button.dropdown-item {
+  border: none;
+  background: transparent;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Responsivo */
+@media (max-width: 991px) {
+  .navbar-nav {
+    margin-top: 1rem;
+  }
+  
+  .nav-item {
+    margin-bottom: 0.5rem;
+  }
+  
+  .dropdown-menu {
+    margin-top: 0.5rem;
+  }
+}

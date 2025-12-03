@@ -1,0 +1,89 @@
+.container {
+  min-height: 60vh;
+}
+
+h2 {
+  color: #2ecc71;
+  font-weight: bold;
+}
+
+/* Tabla */
+.table {
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.thead-light {
+  background-color: #f8f9fa;
+}
+
+.table img {
+  border-radius: 4px;
+}
+
+/* Card del total */
+.card {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  border: none;
+  border-radius: 8px;
+}
+
+.card-title {
+  color: #2ecc71;
+  font-weight: bold;
+}
+
+/* Botones */
+.btn-success {
+  background-color: #2ecc71;
+  border: none;
+  font-size: 1.1rem;
+  padding: 12px;
+}
+
+.btn-success:hover {
+  background-color: #27ae60;
+}
+
+.btn-outline-primary {
+  border-color: #2ecc71;
+  color: #2ecc71;
+}
+
+.btn-outline-primary:hover {
+  background-color: #2ecc71;
+  border-color: #2ecc71;
+  color: white;
+}
+
+.btn-danger {
+  background-color: #e74c3c;
+  border: none;
+}
+
+.btn-danger:hover {
+  background-color: #c0392b;
+}
+
+/* Alertas */
+.alert-info {
+  border-radius: 8px;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .table {
+    font-size: 0.9rem;
+  }
+  
+  .table img {
+    width: 60px !important;
+    height: 80px !important;
+  }
+  
+  .btn-lg {
+    font-size: 1rem;
+  }
+}

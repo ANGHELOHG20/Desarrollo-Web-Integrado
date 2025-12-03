@@ -1,0 +1,47 @@
+<div class="header d-flex justify-content-between align-items-center px-3 py-2">
+  <div class="logo">
+    <img src="assets/img/logo-test.png" alt="Logo" height="40"> TuLibroOnline
+  </div>
+  
+  <div class="header-right d-flex gap-2">
+    <!-- Usuario no autenticado -->
+    <div *ngIf="!isAuthenticated" class="d-flex gap-2">
+      <a routerLink="/login" class="btn btn-sm btn-outline-dark d-flex align-items-center">
+        <i class="bi bi-person me-1"></i>
+        <span>Iniciar sesión</span>
+      </a>
+      <a routerLink="/registro" class="btn btn-sm btn-outline-dark d-flex align-items-center">
+        <i class="bi bi-person-plus me-1"></i>
+        <span>Registrarse</span>
+      </a>
+    </div>
+    
+    <!-- Usuario autenticado -->
+    <div *ngIf="isAuthenticated" class="dropdown">
+      <a href="#" class="btn btn-sm btn-outline-dark dropdown-toggle d-flex align-items-center" 
+         data-bs-toggle="dropdown">
+        <i class="bi bi-person-check-fill me-1"></i>
+        <span>{{ userName }}</span>
+      </a>
+      
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li>
+          <a class="dropdown-item" href="#">
+            <i class="bi bi-person-fill me-2"></i> Mi Perfil
+          </a>
+        </li>
+        <li>
+          <a class="dropdown-item" href="#">
+            <i class="bi bi-gear-fill me-2"></i> Configuración
+          </a>
+        </li>
+        <li><hr class="dropdown-divider"></li>
+        <li>
+          <button type="button" class="dropdown-item" (click)="onLogout()">
+            <i class="bi bi-power me-2"></i> Cerrar Sesión
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

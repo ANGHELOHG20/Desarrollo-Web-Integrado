@@ -1,0 +1,25 @@
+<div class="notification-container">
+  <div 
+    *ngFor="let notification of notifications$ | async" 
+    class="notification"
+    [ngClass]="'notification-' + notification.type"
+    [@slideIn]>
+    
+    <div class="notification-content">
+      <i class="notification-icon" [ngClass]="{
+        'bi bi-check-circle-fill': notification.type === 'success',
+        'bi bi-exclamation-triangle-fill': notification.type === 'warning',
+        'bi bi-x-circle-fill': notification.type === 'error',
+        'bi bi-info-circle-fill': notification.type === 'info'
+      }"></i>
+      
+      <span class="notification-message">{{ notification.message }}</span>
+      
+      <button 
+        class="notification-close" 
+        (click)="removeNotification(notification.id)">
+        <i class="bi bi-x"></i>
+      </button>
+    </div>
+  </div>
+</div>

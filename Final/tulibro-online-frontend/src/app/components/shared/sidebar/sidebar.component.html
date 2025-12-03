@@ -1,0 +1,40 @@
+<nav class="sidebar d-flex flex-column text-dark">
+  <a routerLink="/" class="d-flex align-items-center mb-3 mb-md-0 text-dark text-decoration-none">
+    <i class="bi bi-house fs-3"></i>
+    <span class="fs-4 sidebar-text ms-2">Inicio</span>
+  </a>
+  
+  <hr>
+  
+  <ul class="nav nav-pills flex-column mb-auto">
+    <!-- Dashboard -->
+    <li>
+      <a routerLink="/dashboard" 
+         routerLinkActive="active"
+         class="nav-link text-dark">
+        <i class="bi bi-speedometer2"></i>
+        <span class="sidebar-text ms-2">Dashboard</span>
+      </a>
+    </li>
+    
+    <!-- Libros -->
+    <li class="nav-item">
+      <a routerLink="/libros" 
+         routerLinkActive="active"
+         class="nav-link text-dark d-flex align-items-center">
+        <i class="bi bi-grid me-2"></i>
+        <span class="sidebar-text">Libros</span>
+      </a>
+    </li>
+    
+    <!-- Pedidos -->
+    <li>
+      <a routerLink="/pedidos" 
+         routerLinkActive="active"
+         class="nav-link text-dark">
+        <i class="bi bi-table"></i>
+        <span class="sidebar-text ms-2">Pedidos</span>
+      </a>
+    </li>
+  </ul>
+</nav>

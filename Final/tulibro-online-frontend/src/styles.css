@@ -1,0 +1,14 @@
+@import url('assets/css/style.css');
+@import url('assets/css/navbar.css');
+
+/* Reseteo general */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+  background-color: #f8f9fa;
+}

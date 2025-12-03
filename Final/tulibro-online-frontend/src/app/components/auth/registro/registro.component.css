@@ -1,0 +1,68 @@
+/* Contenedor para centrar el formulario */
+.form-register-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #28a745;
+}
+
+/* Formulario de registro */
+.form-register {
+  width: 100%;
+  max-width: 400px;
+  padding: 25px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.15);
+}
+
+/* Logo */
+.form-register img {
+  width: 80px;
+}
+
+/* Títulos */
+.form-register h1 {
+  color: #000;
+}
+
+.form-register h2 {
+  color: #28a745;
+  font-weight: 600;
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 0.95rem;
+}
+
+/* Botón verde */
+.btn-success {
+  background-color: #28a745;
+  border: none;
+  transition: background 0.2s ease-in-out;
+}
+
+.btn-success:hover {
+  background-color: #23963d;
+}
+
+/* Alertas */
+.alert {
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+/* Links */
+p a {
+  color: #28a745;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+p a:hover {
+  text-decoration: underline;
+}
